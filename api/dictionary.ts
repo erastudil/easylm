@@ -75,7 +75,7 @@ export default async function handler(req: any, res: any) {
 
   try {
     const apiUrl = `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`;
-    const resp = await fetch(apiUrl);
+    const resp = await fetch(apiUrl, { signal: AbortSignal.timeout(10000) });
 
     if (resp.status === 404) {
       return res.status(404).json({ ok: false, error: `No dictionary entry found for "${word}".` });

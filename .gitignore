@@ -18,3 +18,8 @@ output/
 *.jsonl
 data/easylm_synthetic_stream*
 stacks/*.jsonl
+
+# Credentials (never commit)
+*.pem
+*.key
+*credentials*

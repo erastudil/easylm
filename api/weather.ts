@@ -76,7 +76,7 @@ export default async function handler(req: any, res: any) {
   try {
     // 1. Geocoding via Open-Meteo
     const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(location)}&count=1&language=en&format=json`;
-    const geoResp = await fetch(geoUrl);
+    const geoResp = await fetch(geoUrl, { signal: AbortSignal.timeout(10000) });
     if (!geoResp.ok) {
       return res.status(502).json({ ok: false, error: `Geocoding failed with status ${geoResp.status}` });
     }
@@ -93,7 +93,7 @@ export default async function handler(req: any, res: any) {
     // 2. Weather & Forecast
     const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=auto`;
 
-    const weatherResp = await fetch(weatherUrl);
+    const weatherResp = await fetch(weatherUrl, { signal: AbortSignal.timeout(10000) });
     if (!weatherResp.ok) {
       return res.status(502).json({ ok: false, error: `Weather service failed with status ${weatherResp.status}` });
     }

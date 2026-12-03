@@ -129,7 +129,7 @@ export default async function handler(req: any, res: any) {
 
   try {
     const apiUrl = `https://api.frankfurter.dev/v1/latest?amount=${amount}&from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`;
-    const resp = await fetch(apiUrl);
+    const resp = await fetch(apiUrl, { signal: AbortSignal.timeout(10000) });
 
     if (!resp.ok) {
       // Fallback if direct pair fails

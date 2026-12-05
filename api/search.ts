@@ -138,7 +138,7 @@ export default async function handler(req: any, res: any) {
       }
 
       const espnUrl = `https://site.api.espn.com/apis/site/v2/sports/${sportPath}/scoreboard`;
-      const espnResp = await fetch(espnUrl, { headers: commonHeaders });
+      const espnResp = await fetch(espnUrl, { headers: commonHeaders, signal: AbortSignal.timeout(10000) });
 
       if (espnResp.ok) {
         const espnData = await espnResp.json();
@@ -216,7 +216,7 @@ export default async function handler(req: any, res: any) {
         const cleanQuery = q.replace(/\b(stock|stocks|shares?|price|quote|ticker|market|what|is|the)\b/gi, '').trim();
         if (cleanQuery) {
           const searchUrl = `https://query2.finance.yahoo.com/v1/finance/search?q=${encodeURIComponent(cleanQuery)}&quotesCount=1`;
-          const sResp = await fetch(searchUrl, { headers: { 'User-Agent': 'Mozilla/5.0' } });
+          const sResp = await fetch(searchUrl, { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(10000) });
           if (sResp.ok) {
             const sData = await sResp.json();
             symbol = sData?.quotes?.[0]?.symbol || '';
@@ -226,7 +226,7 @@ export default async function handler(req: any, res: any) {
 
       if (symbol) {
         const chartUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?interval=1d&range=1d`;
-        const chartResp = await fetch(chartUrl, { headers: { 'User-Agent': 'Mozilla/5.0' } });
+        const chartResp = await fetch(chartUrl, { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(10000) });
         if (chartResp.ok) {
           const chartData = await chartResp.json();
           const meta = chartData?.chart?.result?.[0]?.meta;
@@ -264,7 +264,7 @@ export default async function handler(req: any, res: any) {
         ? `https://news.google.com/rss/search?q=${encodeURIComponent(cleanNewsQ)}&hl=en-US&gl=US&ceid=US:en`
         : `https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en`;
 
-      const newsResp = await fetch(newsUrl, { headers: { 'User-Agent': 'Mozilla/5.0' } });
+      const newsResp = await fetch(newsUrl, { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(10000) });
       if (newsResp.ok) {
         const xml = await newsResp.text();
         const newsItems = parseRssItems(xml, 3);
@@ -290,7 +290,7 @@ export default async function handler(req: any, res: any) {
 
       const searchTarget = cleanBookOrAuthor || q;
       const wqSearchUrl = `https://en.wikiquote.org/w/api.php?action=opensearch&search=${encodeURIComponent(searchTarget)}&limit=2&format=json`;
-      const wqResp = await fetch(wqSearchUrl, { headers: commonHeaders });
+      const wqResp = await fetch(wqSearchUrl, { headers: commonHeaders, signal: AbortSignal.timeout(10000) });
 
       if (wqResp.ok) {
         const wqData = await wqResp.json();
@@ -300,7 +300,7 @@ export default async function handler(req: any, res: any) {
         if (titles.length > 0) {
           const topTitle = titles[0];
           const extractUrl = `https://en.wikiquote.org/w/api.php?action=query&titles=${encodeURIComponent(topTitle)}&prop=extracts&explaintext=1&format=json`;
-          const exResp = await fetch(extractUrl, { headers: commonHeaders });
+          const exResp = await fetch(extractUrl, { headers: commonHeaders, signal: AbortSignal.timeout(10000) });
           if (exResp.ok) {
             const exData = await exResp.json();
             const pages = exData?.query?.pages || {};
@@ -339,7 +339,7 @@ export default async function handler(req: any, res: any) {
       }
 
       const wsSearchUrl = `https://en.wikisource.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(wsQuery)}&format=json`;
-      const wsResp = await fetch(wsSearchUrl, { headers: commonHeaders });
+      const wsResp = await fetch(wsSearchUrl, { headers: commonHeaders, signal: AbortSignal.timeout(10000) });
 
       if (wsResp.ok) {
         const wsData = await wsResp.json();
@@ -368,7 +368,7 @@ export default async function handler(req: any, res: any) {
   if (results.length < 2) {
     try {
       const wikiUrl = `https://en.wikipedia.org/w/api.php?action=opensearch&search=${encodeURIComponent(q)}&limit=3&format=json`;
-      const wikiResp = await fetch(wikiUrl, { headers: commonHeaders });
+      const wikiResp = await fetch(wikiUrl, { headers: commonHeaders, signal: AbortSignal.timeout(10000) });
       if (wikiResp.ok) {
         const data = await wikiResp.json();
         const titles = data[1] || [];

@@ -17,7 +17,7 @@ EasyLM is an open-source, consumer alternative to hosted AI platforms that **exe
 - **Privacy by Construction:** Prompts, system envelopes, chat generation, and session histories execute and persist in your browser. Tokens never leave your machine.
 - **Direct Weight Caching:** Model weights download directly from Hugging Face into browser CacheStorage on first run, remaining cached offline for instant future loads.
 - **AtMem (Atomic & Attentive Memory):** Discrete, typed memory atoms with dynamic BM25 relevance scoring, strict token budgeting, profile isolation, and parental governance.
-- **Client-Side Vault Encryption:** Optional AES-GCM-256 encryption with 600,000-round PBKDF2 key derivation protects conversations, profiles, and memory banks at rest in IndexedDB.
+- **Client-Side Vault Encryption:** Optional AES-GCM-256 encryption with 100,000-round PBKDF2 key derivation protects conversations, profiles, and memory banks at rest in IndexedDB.
 - **LaTeX Math Support:** High-performance KaTeX math rendering for LaTeX expressions in both interactive chat and Studio reading modes.
 - **Studio & Learn Integration:** An integrated suite featuring 32 undergraduate textbooks, interactive learning courses, math graphing, code sandboxes, and drawing canvases.
 - **Strict UI Canon:** Zero horizontal scrollbars on desktop or mobile devices, responsive layout wrapping, and clean interface naming.
@@ -103,7 +103,7 @@ Studio unites creative and technical tools in a single interface:
 
 ## Security & Vault Encryption
 
-- **Local Storage Encryption:** Users can encrypt their entire local workspace with an optional master password or PIN. The vault uses AES-GCM-256 with PBKDF2 key derivation (600,000 iterations and cryptographic salts).
+- **Local Storage Encryption:** Users can encrypt their entire local workspace with an optional master password or PIN. The vault uses AES-GCM-256 with PBKDF2 key derivation (100,000 iterations and cryptographic salts).
 - **Kid Safe Mode:** Locks tool execution to local tools only, requiring a parental PIN to disable.
 - **Zero Cloud Telemetry:** EasyLM contains no third-party tracking scripts, analytics beacons, or remote logging.
 

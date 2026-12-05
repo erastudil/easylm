@@ -84,14 +84,14 @@ export default async function handler(req: any, res: any) {
     try {
       const cleanTarget = topic.replace(/\b(quotes?|quotations?|sayings?|famous|from|in|by|about)\b/gi, '').trim() || topic;
       const wqUrl = `https://en.wikiquote.org/w/api.php?action=opensearch&search=${encodeURIComponent(cleanTarget)}&limit=1&format=json`;
-      const wqResp = await fetch(wqUrl, { headers: commonHeaders });
+      const wqResp = await fetch(wqUrl, { headers: commonHeaders, signal: AbortSignal.timeout(10000) });
       if (wqResp.ok) {
         const wqData = await wqResp.json();
         const hitTitle = wqData[1]?.[0];
         const hitUrl = wqData[3]?.[0];
         if (hitTitle) {
           const exUrl = `https://en.wikiquote.org/w/api.php?action=query&titles=${encodeURIComponent(hitTitle)}&prop=extracts&explaintext=1&format=json`;
-          const exResp = await fetch(exUrl, { headers: commonHeaders });
+          const exResp = await fetch(exUrl, { headers: commonHeaders, signal: AbortSignal.timeout(10000) });
           if (exResp.ok) {
             const exData = await exResp.json();
             const page = Object.values(exData?.query?.pages || {})[0] as any;
@@ -118,7 +118,7 @@ export default async function handler(req: any, res: any) {
   try {
     const fetchSummary = async (term: string) => {
       const url = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(term.replace(/\s+/g, '_'))}`;
-      const resp = await fetch(url, { headers: commonHeaders });
+      const resp = await fetch(url, { headers: commonHeaders, signal: AbortSignal.timeout(10000) });
       if (resp.ok) {
         return await resp.json();
       }
@@ -130,7 +130,7 @@ export default async function handler(req: any, res: any) {
     // If direct summary was not found, perform search
     if (!data || data.type === 'disambiguation') {
       const searchUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(topic)}&utf8=1&format=json`;
-      const searchResp = await fetch(searchUrl, { headers: commonHeaders });
+      const searchResp = await fetch(searchUrl, { headers: commonHeaders, signal: AbortSignal.timeout(10000) });
       if (searchResp.ok) {
         const searchJson = await searchResp.json();
         const topHit = searchJson?.query?.search?.[0]?.title;
@@ -160,13 +160,13 @@ export default async function handler(req: any, res: any) {
     // 3. Wikisource fallback for classic texts or chapter topics
     try {
       const wsSearchUrl = `https://en.wikisource.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(topic)}&format=json`;
-      const wsResp = await fetch(wsSearchUrl, { headers: commonHeaders });
+      const wsResp = await fetch(wsSearchUrl, { headers: commonHeaders, signal: AbortSignal.timeout(10000) });
       if (wsResp.ok) {
         const wsJson = await wsResp.json();
         const topWs = wsJson?.query?.search?.[0];
         if (topWs) {
           const parseUrl = `https://en.wikisource.org/w/api.php?action=parse&page=${encodeURIComponent(topWs.title)}&prop=text&format=json`;
-          const pResp = await fetch(parseUrl, { headers: commonHeaders });
+          const pResp = await fetch(parseUrl, { headers: commonHeaders, signal: AbortSignal.timeout(10000) });
           if (pResp.ok) {
             const pData = await pResp.json();
             const rawHtml = pData?.parse?.text?.['*'] || '';

@@ -178,8 +178,8 @@ npm run build
 
 EasyLM requires a browser with native WebGPU support:
 
-- **Google Chrome / Chromium:** Version 113 or newer
-- **Microsoft Edge:** Version 113 or newer
+- **Brave:** current version (the browser EasyLM is built and tested in)
+- **Chromium-based browsers:** Version 113 or newer
 - **Apple Safari:** Version 18 or newer (macOS Sequoia, iOS 18, iPadOS 18)
 - **Mozilla Firefox:** Nightly builds with `dom.webgpu.enabled` set to `true`
 
